@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empleados</title>
+    <link th:href="@{/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <h2 class="pb-2 pt-2 border-bottom">Lista de empleados</h2>
+    <div th:if="${msg}" class="alert alert-info mt-3" th:text="${msg}"></div>
+    <a class="btn btn-primary mt-4 mb-4" th:href="@{/employee/new}">Nuevo Empleado</a>
+
+    <form method="get" th:action="@{/employee/list}" class="mb-4">
+        <div class="input-group">
+            <input name="search" class="form-control" type="text" th:value="${search}" placeholder="Nombre, apellido, puesto, departamento o ciudad..."/>
+            <button class="btn btn-outline-secondary" type="submit">Filtrar</button>
+            <a class="btn btn-secondary" th:href="@{/employee/list}">Limpiar</a>
+        </div>
+    </form>
+
+    <table class="table table-sm">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Nombre Completo</th>
+            <th>Puesto</th>
+            <th>Departamento</th>
+            <th>Ciudad</th>
+            <th></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp, i : ${lista}">
+            <td th:text="${i.index + 1}"></td>
+            <td th:text="${emp.first_name + ' ' + emp.last_name}"></td>
+            <td th:text="${emp.job != null ? emp.job.job_title : '---'}"></td>
+            <td th:text="${emp.department != null ? emp.department.department_name : '---'}"></td>
+            <td th:text="${emp.department != null && emp.department.location != null ? emp.department.location.city : '---'}"></td>
+            <td><a class="btn btn-primary" th:href="@{'/employee/edit?id=' + ${emp.employee_id}}">Editar</a></td>
+            <td><a class="btn btn-danger" th:href="@{'/employee/delete?id=' + ${emp.employee_id}}" onclick="return confirm('¿Borrar?')">Borrar</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
